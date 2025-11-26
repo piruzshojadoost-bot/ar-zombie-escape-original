@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Silent Strain</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body {
+        overscroll-behavior: none;
+      }
+      
+      /* Global helper for SVG transform origin */
+      .svg-origin-top { transform-box: fill-box; transform-origin: top center; }
+      .svg-origin-bottom { transform-box: fill-box; transform-origin: bottom center; }
+
+      /* --- CONTAINER ANIMATIONS (Movement in world) --- */
+      @keyframes walk-sway {
+        0%, 100% { transform: translateY(0) rotate(-2deg); }
+        50% { transform: translateY(-2%) rotate(2deg); }
+      }
+      .animate-walk { animation: walk-sway 2.5s ease-in-out infinite; }
+
+      @keyframes run-shake {
+        0%, 100% { transform: translateY(0) rotate(-3deg); }
+        25% { transform: translateY(-4%) rotate(0deg); }
+        50% { transform: translateY(0) rotate(3deg); }
+        75% { transform: translateY(-4%) rotate(0deg); }
+      }
+      .animate-run { animation: run-shake 0.8s linear infinite; }
+
+      @keyframes attack-lunge {
+        0% { transform: scale(1); }
+        40% { transform: scale(1.4) translateY(-10%); }
+        60% { transform: scale(1.5) translateY(-5%); }
+        100% { transform: scale(1); }
+      }
+      .animate-attack { animation: attack-lunge 0.8s ease-out; }
+
+      /* --- SKELETAL ANIMATIONS (Internal SVG parts) --- */
+      
+      /* Legs - Walking */
+      @keyframes leg-walk {
+        0%, 100% { transform: rotate(-15deg); }
+        50% { transform: rotate(15deg); }
+      }
+      .animate-leg-walk-left { animation: leg-walk 2s ease-in-out infinite; }
+      .animate-leg-walk-right { animation: leg-walk 2s ease-in-out infinite reverse; }
+
+      /* Legs - Running */
+      @keyframes leg-run {
+        0%, 100% { transform: rotate(-35deg); }
+        50% { transform: rotate(35deg); }
+      }
+      .animate-leg-run-left { animation: leg-run 0.6s linear infinite; }
+      .animate-leg-run-right { animation: leg-run 0.6s linear infinite reverse; }
+
+      /* Arms - Walking/reaching */
+      @keyframes arm-reach {
+        0%, 100% { transform: rotate(5deg); }
+        50% { transform: rotate(-15deg); }
+      }
+      .animate-arm-reach { animation: arm-reach 3s ease-in-out infinite; }
+      
+      /* Arms - Running/Flailing */
+      @keyframes arm-flail {
+        0%, 100% { transform: rotate(20deg); }
+        50% { transform: rotate(-20deg); }
+      }
+      .animate-arm-flail { animation: arm-flail 0.6s ease-in-out infinite; }
+
+      /* Head - Breathing/Idle */
+      @keyframes head-idle {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(1px); }
+      }
+      .animate-head-idle { animation: head-idle 3s ease-in-out infinite; }
+
+      /* Shrieker Vibration */
+      @keyframes shriek-vibrate {
+        0% { transform: translate(0, 0) scale(1); }
+        20% { transform: translate(-2px, 2px) scale(1.1); }
+        40% { transform: translate(-2px, -2px) scale(1.1); }
+        60% { transform: translate(2px, 2px) scale(1.1); }
+        80% { transform: translate(2px, -2px) scale(1.1); }
+        100% { transform: translate(0, 0) scale(1); }
+      }
+      .animate-shriek { animation: shriek-vibrate 0.5s linear infinite; }
+
+
+      /* UI Animations */
+      @keyframes creepy-flicker {
+        0%, 100% { opacity: 1; text-shadow: 0 2px 2px rgba(0,0,0,0.8); }
+        50% { opacity: 0.95; text-shadow: 0 2px 6px rgba(180,0,0,0.7); }
+      }
+      .animate-creepy-flicker { animation: creepy-flicker 3s ease-in-out infinite; }
+
+      @keyframes slow-pulse {
+        0%, 100% { transform: scale(1); box-shadow: 0 0 10px rgba(150,0,0,0.5); }
+        50% { transform: scale(1.03); box-shadow: 0 0 20px rgba(150,0,0,0.8); }
+      }
+      .animate-slow-pulse { animation: slow-pulse 4s ease-in-out infinite; }
+
+      @keyframes threat-pulse {
+        0%, 100% { transform: scale(1) translateY(-50%); opacity: 0.7; }
+        50% { transform: scale(1.1) translateY(-50%); opacity: 1; }
+      }
+      
+      @keyframes sound-pulse-cautious {
+        0%, 100% { transform: scale(1); opacity: 0.5; }
+        50% { transform: scale(1.02); opacity: 0.7; }
+      }
+
+      @keyframes sound-pulse-danger {
+        0%, 100% { transform: scale(1); opacity: 0.6; }
+        50% { transform: scale(1.05); opacity: 0.9; }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "@heroicons/react/": "https://aistudiocdn.com/@heroicons/react@^2.2.0/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>

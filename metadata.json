@@ -1,0 +1,9 @@
+{
+  "name": "AR Zombie Escape ORIGINAL",
+  "description": "An augmented reality survival game where you must physically run to a safe zone while avoiding zombies that appear in your camera view. Features a live map to guide you to safety.",
+  "requestFramePermissions": [
+    "camera",
+    "geolocation",
+    "microphone"
+  ]
+}
